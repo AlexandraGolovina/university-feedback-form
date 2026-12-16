@@ -2,6 +2,7 @@ const limits = {
   name: 60,
   email: 120,
   phone: 25,
+  subject: 100,
   message: 1500
 };
 
@@ -64,8 +65,13 @@ export default {
     const email = normalize(body.email, limits.email).toLowerCase();
     const phone = normalize(body.phone, limits.phone);
     const message = normalize(body.message, limits.message);
+    const subject = normalize(body.subject, limits.subject);
     const consent = body.consent === true;
 
+    if (!subject || !["Учебный вопрос", "Техническая проблема", "Другое"].includes(subject)) {
+      return json({ error: "Укажите корректную тему обращения." }, 400);
+    }
+    
     if (name.length < 2) {
       return json({ error: "Имя должно содержать минимум 2 символа." }, 400);
     }
@@ -97,6 +103,7 @@ export default {
 
     const telegramText = [
       "📩 Новое обращение с сайта",
+      `Тема: ${subject}`,
       "",
       `Имя: ${name}`,
       `Email: ${email}`,
