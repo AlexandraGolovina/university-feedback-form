@@ -37,6 +37,7 @@ form.addEventListener("submit", async (event) => {
     name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone"),
+    subject: formData.get("subject"), 
     message: formData.get("message"),
     website: formData.get("website"),
     consent: formData.get("consent") === "on"
