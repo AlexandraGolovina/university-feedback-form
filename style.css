@@ -1,12 +1,11 @@
 :root {
-  color-scheme: light;
-  --background: #eef3f8;
+  --background: #f5eef8;
   --surface: #ffffff;
-  --text: #182230;
-  --muted: #617083;
-  --primary: #155eef;
-  --primary-hover: #004eeb;
-  --border: #d7e0ea;
+  --text: #2b1b3d;
+  --muted: #6d5a7e;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --border: #d8c8e8;
   --success-bg: #eaf8ef;
   --success-text: #176b3a;
   --error-bg: #fff0f0;
@@ -234,6 +233,11 @@ button:disabled {
   .contact-form {
     padding: 34px 26px;
   }
+.student-info {
+  margin: 0 0 18px;
+  font-weight: 600;
+  color: #ffe4b5;
+}
 
   .advantages {
     display: none;
