@@ -25,6 +25,11 @@
 
       <form id="contact-form" class="contact-form" novalidate>
         <div class="field">
+          <label for="name">Имя <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" placeholder="Иван Иванов" required>
+          <small>От 2 до 60 символов.</small>
+        </div>
+        <div class="field">
           <label for="subject">Тема обращения <span aria-hidden="true">*</span></label>
           <select id="subject" name="subject" required>
             <option value="">Выберите тему...</option>
