@@ -5,6 +5,7 @@ const submitButton = document.querySelector("#submit-button");
 const buttonText = submitButton.querySelector(".button-text");
 const buttonLoader = submitButton.querySelector(".button-loader");
 const statusBox = document.querySelector("#form-status");
+let cooldownTimer = null;
 
 function showStatus(message, type) {
   statusBox.textContent = message;
@@ -61,6 +62,23 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     messageCounter.textContent = "0 / 1500";
     showStatus(result.message || "Сообщение успешно отправлено.", "success");
+
+// --- Блокировка на 30 секунд ---
+    let secondsLeft = 30;
+    submitButton.disabled = true;
+    buttonText.textContent = `Отправить (${secondsLeft} с)`;
+    buttonLoader.hidden = true;
+
+    cooldownTimer = setInterval(() => {
+      secondsLeft -= 1;
+      if (secondsLeft > 0) {
+        buttonText.textContent = `Отправить (${secondsLeft} с)`;
+      } else {
+        clearInterval(cooldownTimer);
+        submitButton.disabled = false;
+        buttonText.textContent = "Отправить сообщение";
+      }
+    }, 1000);
   } catch (error) {
     showStatus(error.message || "Не удалось отправить сообщение.", "error");
   } finally {
